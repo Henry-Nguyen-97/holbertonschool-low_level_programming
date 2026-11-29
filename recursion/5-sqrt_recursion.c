@@ -13,7 +13,7 @@ int guess(int n, int num)
 	{
 		return (-1);
 	}
-	if (num * num = n)
+	else if (num * num == n)
 	{
 		return (num);
 	}
@@ -33,7 +33,7 @@ int _sqrt_recursion(int n)
 	{
 		return (-1);
 	}
-	else if (n == 0);
+	else if (n == 0)
 	{
 		return (0);
 	}
