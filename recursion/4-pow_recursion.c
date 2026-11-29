@@ -5,7 +5,7 @@
 * @x: Input number
 * @y: Input power
 *
-* ReturnL -1 if y < 0, 1 if y == 0, result otherwise
+* Return: -1 if y < 0, 1 if y == 0, result otherwise
 */
 int _pow_recursion(int x, int y)
 {
