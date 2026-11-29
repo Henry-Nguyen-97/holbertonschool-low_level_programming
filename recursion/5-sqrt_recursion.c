@@ -13,7 +13,7 @@ int guess(int n, int num)
 	{
 		return (-1);
 	}
-	else if (num * num = n)
+	if (num * num = n)
 	{
 		return (num);
 	}
