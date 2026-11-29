@@ -1,6 +1,5 @@
 #include "main.h"
 
-
 /**
 * _pow_recursion - Find power of number using recursion
 * @x: Input number
