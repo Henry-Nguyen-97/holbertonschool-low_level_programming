@@ -30,7 +30,7 @@ list_t *add_node(list_t **head, const char *str)
 	}
 
 	new_node->str = strdup(str);
-	if (!new_node->str) /* strdup also malloc behind the scene so need to check if malloc fail to free the previous malloc*/
+	if (!new_node->str)
 	{
 		free(new_node);
 		return (NULL);
