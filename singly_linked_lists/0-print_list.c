@@ -1,7 +1,7 @@
 #include "lists.h"
 
 /**
-* print_list - Print all elements of the list_t list
+* print_list - Print all elements (nodes) of the list_t list
 * @h: pointer to head node
 *
 * Return: number of nodes
