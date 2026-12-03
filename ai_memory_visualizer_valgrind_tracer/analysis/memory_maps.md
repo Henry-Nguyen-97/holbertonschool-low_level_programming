@@ -1,6 +1,4 @@
-# Memory Maps: Key Execution Points (Corrected)
-
-*Source: key_execution_points.xlsx, final corrected version. Programs: stack_example.c, aliasing_example.c, heap_example.c, crash_example.c.*
+# Memory Maps:
 
 ## 1. Terms used in this report
 
@@ -220,13 +218,13 @@ None. The `n <= 0` branch (L9-10) returns before any `malloc`, so no heap block 
 | nums, n (main) | stack | L24-25 | process terminated at L32 |
 | n, arr, i (allocate_numbers) | stack | L30, call | L10, return |
 
-## 6. Changes from the original version
+## 6. Changes from the AI generated version
 
-This section lists everything the original version (key_execution_points_original.xlsx and its report) missed or had wrong, compared with this corrected version. aliasing_example.c and crash_example.c did not change.
+This section lists everything the AI generated version  missed or had wrong, compared with this corrected version. aliasing_example.c and crash_example.c did not change.
 
 ### 6.1 stack_example.c
 
-**Missing row, now added**
+**Missing lines, now added**
 
 | Line | Event | Added |
 |---|---|---|
@@ -238,14 +236,6 @@ This section lists everything the original version (key_execution_points_origina
 |---|---|---|
 | L22, `dump_frame("enter", 0)` | New frame: local_int=100, local_buf[16], p_local | `label` = address of the literal `enter` (read-only data); `depth` = 0, copied from walk_stack's `depth`; `local_int` = 100 + depth = 100 (L5); `local_buf[16]` uninitialized at entry, then L9 sets `local_buf[0]` = `'A'` and L10 sets `local_buf[1]` = `'\0'`, so it holds `A` and the other 14 bytes stay uninitialized; `p_local` uninitialized until L7 |
 | Note | dump_frame is called 8 times; calls at the same depth should reuse the same stack addresses | Adds: no heap is used, only stack variables, and the string literals live in read-only data; the rows show the depth 0 enter call and the depth 3 exit call, and every other call runs the same steps with only `label` and `depth` differing |
-
-**Wording corrected**
-
-| Line | Original | Corrected |
-|---|---|---|
-| L26 | Another frame pushed each time | Another frame added to the stack each time |
-| L28 | Frame pushed and popped again | Frame added and popped again |
-| L30 | walk_stack(3) returns, then depth 2, 1, 0 as it unwinds | the recursion is finishing and the stack is being emptied, one frame at a time, in the reverse order they were added. |
 
 ### 6.2 heap_example.c
 
