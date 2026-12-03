@@ -97,9 +97,7 @@ An AI tool was asked for possible causes and fixes. Each suggestion was checked 
 | Validate `n` in `main` before the call | Partial | The function already validates `n`, so this is redundant. It also leaves `malloc` failure and the unchecked `nums` unguarded |
 | Return a status code and pass the pointer through an output parameter | Reasonable but beyond what the crash needs | Does not fix anything unless the caller checks the status, so it depends on the first fix |
 
-## 6. Suggested fix (optional, not applied)
-
-*This section is a suggestion only. The code was not modified in this analysis.*
+## 6. Suggested fix
 
 Test the result of `allocate_numbers` before using it, and stop on failure:
 
