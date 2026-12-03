@@ -67,14 +67,6 @@ This case is not another category of memory error:
 
 The segmentation fault is the usual result of this undefined behavior, but it is not guaranteed by the language. On typical operating systems, address 0 is deliberately left unmapped. A store to it causes a page fault, and the kernel answers by sending the process a SIGSEGV signal, which ends it. On other platforms, address 0 can be valid memory, and the write would not fault. The fault is only the visible effect. The bug is the dereference at L32.
 
-### Why the crash is deterministic
-
-Every step above depends only on constants in the code: `n` is fixed at 0, and `allocate_numbers` returns NULL for that value on every run. The path never reaches `malloc`, so allocator state, heap layout and address randomization play no part. The same statement faults on every run. The explanation can be derived from reading the code and does not need another run.
-
-### What would not have been a problem
-
-`free(nums)` at L36 would be harmless on its own, because `free(NULL)` is defined to do nothing. The line is simply never reached.
-
 ## 5. Evaluation of AI-proposed causes and fixes
 
 An AI tool was asked for possible causes and fixes. Each suggestion was checked against the code. The AI's explanations are treated as hypotheses.
