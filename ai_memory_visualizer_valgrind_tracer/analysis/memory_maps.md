@@ -232,14 +232,14 @@ This section lists everything the AI generated version  missed or had wrong, com
 
 **Missing detail, now added**
 
-| Line | Original | Corrected |
+| Line | AI generated | Corrected |
 |---|---|---|
 | L22, `dump_frame("enter", 0)` | New frame: local_int=100, local_buf[16], p_local | `label` = address of the literal `enter` (read-only data); `depth` = 0, copied from walk_stack's `depth`; `local_int` = 100 + depth = 100 (L5); `local_buf[16]` uninitialized at entry, then L9 sets `local_buf[0]` = `'A'` and L10 sets `local_buf[1]` = `'\0'`, so it holds `A` and the other 14 bytes stay uninitialized; `p_local` uninitialized until L7 |
-| Note | dump_frame is called 8 times; calls at the same depth should reuse the same stack addresses | Adds: no heap is used, only stack variables, and the string literals live in read-only data; the rows show the depth 0 enter call and the depth 3 exit call, and every other call runs the same steps with only `label` and `depth` differing |
+| Note | dump_frame is called 8 times; calls at the same depth should reuse the same stack addresses | Adds: no heap is used, only stack variables, and the string literals live in read-only data; the depth 0 enter call and the depth 3 exit call, and every other call runs the same steps with only `label` and `depth` differing |
 
 ### 6.2 heap_example.c
 
-**Missing rows, now added**
+**Missing lines, now added**
 
 | Line | Event | Added |
 |---|---|---|
@@ -249,18 +249,9 @@ This section lists everything the AI generated version  missed or had wrong, com
 | L38 | `if (!p)` in person_free_partial | False, since p = H1 is not NULL; the early return at L39 is skipped |
 | L42 | person_free_partial returns | Frame popped, so `p` is dead; `alice` still holds the old address of H1, which is now dangling |
 
-**Heap labels renamed**
-
-| Original | Corrected | Object |
-|---|---|---|
-| A1 | H1 | Alice's Person struct |
-| A2 | H2 | Alice's name string |
-| B1 | H3 | Bob's Person struct |
-| B2 | H4 | Bob's name string |
-
 **Missing detail, now added**
 
-| Line | Original | Corrected |
+| Line | AI generated | Corrected |
 |---|---|---|
 | L51, Alice call | Frame: name, age, i, len, p | `name` = address of the literal `Alice` (read-only data, not stack or heap); `age` = 30; `i` = 0 (L12); `len` = 0 (L13); `p` uninitialized until malloc returns at L14 |
 | L21 | Heap block A2 (6 bytes); p->name = A2 | Heap block H2 (6 bytes, uninitialized); `H1.name` = H2 (the struct now holds the address of H2) |
@@ -270,20 +261,11 @@ This section lists everything the AI generated version  missed or had wrong, com
 | L41, `free(p)` | A1 freed, but A2 is never freed | `p` = H1, so H1 (the struct) is freed; H2 is not freed, and the only pointer to it (`H1.name`) lived inside H1 |
 | Note | person_free_partial frees only the struct; the name block is a second allocation that nothing frees, and its only pointer (alice->name) was inside A1 | person_free_partial(alice) frees only H1 at L41; H2 leaks (6 bytes) because its only pointer (`H1.name`) lived inside H1; Bob has no leak because main frees H4 (`bob->name`) at L66 before H3 (`bob`) at L67; after the call, `alice` in main still holds the old address of H1 and is dangling |
 
-**Wording corrected**
-
-| Line | Original | Corrected |
-|---|---|---|
-| L69 | Frame pushed; p = A1 | Frame added; p = H1 |
-
-The rows for L66, L67 and L71 kept the same content and only changed labels (B2, B1 and A2 became H4, H3 and H2).
-
 ### 6.3 aliasing_example.c and crash_example.c
 
-No rows were added, removed or changed.
+Nothing is added, removed or changed.
 
 ### 6.4 Differences in the written report
 
-- **stack_example:** the original report said the entry of `main` was not recorded. This report gives `main`'s frame its creation line (L32-33). It also adds the map of the deepest point with the `marker` values (0, 10, 20, 30), and the per-depth values of `local_int` (100 + d) and `local_buf` (the letters A to D).
-- **heap_example:** this report adds the entry values of the `person_new` variables, the contents of each heap block including the pointer links (`H1.name` -> H2), the full Bob call, the dangling `alice` after L42, and why the order of Bob's two `free` calls matters. The original report had none of these.
-- **Last section:** the original report ended with a list of what it did not record. This section replaces that list.
+- **stack_example:** the AI generated report said the entry of `main` was not recorded. This report gives `main`'s frame its creation line (L32-33). It also adds the map of the deepest point with the `marker` values (0, 10, 20, 30), and the per-depth values of `local_int` (100 + d) and `local_buf` (the letters A to D).
+- **heap_example:** this report adds the entry values of the `person_new` variables, the contents of each heap block including the pointer links (`H1.name` -> H2), the full Bob call, the dangling `alice` after L42, and why the order of Bob's two `free` calls matters. The AI generated report had none of these.
