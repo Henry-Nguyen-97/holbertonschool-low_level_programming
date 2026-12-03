@@ -1,6 +1,6 @@
-# Valgrind Report
+# Valgrind Analysis
 
-> Modified copy of `valgrind_report.md`, checked against `memory_maps.md`. Only the section "Analysis of each reported issue" was changed; the flags and the raw Valgrind reports are unchanged. The changes are listed in the notes at the end. The highlighted version of this report is the .docx file.
+> Modified copy of `valgrind_report.md` (AI report), checked against `memory_maps.md`. Only the section "Analysis of each reported issue" was changed; the flags and the raw Valgrind reports are unchanged. The changes are listed in the notes at the end.
 
 Valgrind flags: `--leak-check=full --show-leak-kinds=all --track-origins=yes`
 
@@ -165,7 +165,7 @@ Each Valgrind issue was compared with what memory_maps.md says. The heap labels 
 
 ## Notes on changes from the original
 
-This section compares this file with the unmodified `valgrind_report.md`. Each change was checked against `memory_maps.md`. The .docx version highlights the same changes.
+This section compares this file with the unmodified `valgrind_report.md` (AI report). Each change was checked against `memory_maps.md`.
 
 ### Change list
 
