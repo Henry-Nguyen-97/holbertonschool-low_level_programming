@@ -1,11 +1,11 @@
 #include "lists.h"
 
-int delete_dnodeint_at_index/* For betty */(dlistint_t **head, unsigned int index)
+int delete_dnodeint_at_index/**/(dlistint_t **head, unsigned int index)
 {
 	dlistint_t *current;
 	unsigned int i;
 
-	if (!head || !(*head)) /*Read outside in, if outside is null, can't read inside to do inside out */
+	if (!head || !(*head)) 
 		return (-1);
 
 	current = *head;
@@ -21,7 +21,7 @@ int delete_dnodeint_at_index/* For betty */(dlistint_t **head, unsigned int inde
 	{
 		*head = NULL;
 		free(current);
-		return(1);
+		return (1);
 	}
 	while (current->next)
 	{
