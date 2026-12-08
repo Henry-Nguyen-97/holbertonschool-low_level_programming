@@ -31,7 +31,7 @@ dlistint_t *add_dnodeint_end(dlistint_t **head, const int n)
 		return (new_node);
 	}
 
-	current_node = *head;
+	current_node = *head;  /* current-node don't need malloc cause it's a walker and not a new node */
 	while ((current_node->next))
 	{
 		current_node = current_node->next;
