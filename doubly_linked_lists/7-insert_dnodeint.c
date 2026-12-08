@@ -13,16 +13,22 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 	unsigned int i;
 
 	if (!h)
+	{
 		return (NULL);
+	}
+
 	new_n = malloc(sizeof(dlistint_t));
 	if (!new_n)
+	{
 		return (NULL);
+	}
+
 	current_n = *h;
 	i = 0;
-	if (idx == 0)
+	if (idx == 0) /* Add node at start so call the function that do that */
 	{
-		free(new_n);
-		return (add_dnodeint(h, n));
+		free(new_n); /* Need to free this new 1st becasue the called function has its' own new */
+		return (add_dnodeint(h, n)); /* the called function return to this function, this function then return to the program */
 	}
 	while (current_n)
 	{
@@ -38,10 +44,10 @@ dlistint_t *insert_dnodeint_at_index(dlistint_t **h, unsigned int idx, int n)
 		i++;
 		current_n = current_n->next;
 	}
-	if (i == idx)
+	if (i == idx) /* Add node at end so call the function that do that */
 	{
-		free(new_n);
-		return (add_dnodeint_end(h, n));
+		free(new_n); /* Need to free this new 1st becasue the called function has its' own new */
+		return (add_dnodeint_end(h, n)); /* the called function return to this function, this function then return to the program */
 	}
 	free(new_n);
 	return (NULL);
