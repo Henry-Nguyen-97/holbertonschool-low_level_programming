@@ -23,7 +23,7 @@ int hash_table_set(hash_table_t *ht, const char *key, const char *value)
 		if (strcmp(node->key, key) == 0) /* If input key exist */
 		{
 			free(node->value); /* Free old data, value is a pointer and we are overwriting the pointer, not the data itself. Will leak of not free */
-			node->value = strdup((const char *)value); /* Overwriting the pointer to point to new data */
+			node->value = strdup(value); /* Overwriting the pointer to point to new data */
 			if (!node->value) /* strdup also malloc so check for malloc failure */
 				return (0);
 			return (1);
