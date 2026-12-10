@@ -1,6 +1,13 @@
 #include "lists.h"
 
-int delete_dnodeint_at_index/**/(dlistint_t **head, unsigned int index)
+/**
+ * delete_dnodeint_at_index - deletes the node at a given index of a list
+ * @head: address of the pointer to the first node of the list
+ * @index: index of the node to delete, starting from 0
+ *
+ * Return: 1 if it succeeded, -1 if it failed
+ */
+int delete_dnodeint_at_index(dlistint_t **head, unsigned int index)
 {
 	dlistint_t *current;
 	unsigned int i;
@@ -10,20 +17,20 @@ int delete_dnodeint_at_index/**/(dlistint_t **head, unsigned int index)
 
 	current = *head;
 	i = 0;
-	if (index == 0 && current->next)
+	if (index == 0 && current->next) /* Delete 1st node when there are other nodes behind it */
 	{
 		current->next->prev = NULL;
 		*head = current->next;
 		free(current);
 		return (1);
 	}
-	else if (index == 0 && !(current->next))
+	else if (index == 0 && !(current->next)) /* Delete the only node */
 	{
 		*head = NULL;
 		free(current);
 		return (1);
 	}
-	while (current->next)
+	while (current->next) /* Move to last node if not reach index */
 	{
 		if (i == index)
 		{
