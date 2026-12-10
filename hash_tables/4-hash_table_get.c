@@ -14,9 +14,9 @@ char *hash_table_get(const hash_table_t *ht, const char *key)
 
 	if (!ht || !key || *key == '\0')
 		return (NULL);
-	i = key_index((const unsigned char *) key, ht->size);
+	i = key_index((const unsigned char *) key, ht->size); /* Get index */
 	node = ht->array[i];
-	while (node)
+	while (node) /* Walk through nodes at index to find match and return value*/
 	{
 		if (strcmp(node->key, key) == 0)
 		{
@@ -24,5 +24,5 @@ char *hash_table_get(const hash_table_t *ht, const char *key)
 		}
 		node = node->next;
 	}
-	return (NULL);
+	return (NULL); /* If no match found, return NULL */
 }
