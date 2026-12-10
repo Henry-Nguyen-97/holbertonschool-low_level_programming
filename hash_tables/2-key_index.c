@@ -11,7 +11,7 @@ unsigned long int key_index(const unsigned char *key, unsigned long int size)
 {
 	unsigned long int hash, i;
 
-	hash = hash_djb2(key);
-	i = hash % size;
+	hash = hash_djb2(key); /* Call the hash function to get the hash */
+	i = hash % size; /* Get index by modular by size */
 	return (i);
 }
