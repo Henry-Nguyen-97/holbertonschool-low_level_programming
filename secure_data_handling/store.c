@@ -72,6 +72,15 @@ session_t *store_get(store_t *st, const char *id)
 	return NULL;
 }
 
+/**
+ * store_delete - removes a session from the store by id
+ * @st: store to delete from
+ * @id: id of the session to remove
+ * @out: if not NULL, receives the removed session and the caller
+ * takes ownership of it; if NULL, the session is destroyed
+ *
+ * Return: 1 if deleted, 0 if not found
+ */
 int store_delete(store_t *st, const char *id, session_t **out)
 {
 	node_t *cur, *prev;
@@ -91,8 +100,10 @@ int store_delete(store_t *st, const char *id, session_t **out)
 
 			if (out)
 				*out = cur->sess;
-
-			session_destroy(cur->sess);
+			else
+			/* Add else: otherwise *out would point */
+			/* to memory freed right after it */
+				session_destroy(cur->sess);
 			free(cur);
 			return 1;
 		}
