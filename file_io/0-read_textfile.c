@@ -18,24 +18,24 @@ ssize_t read_textfile(const char *filename, size_t letters)
 	if (!filename)
 		return (0);
 
-	fd = open(filename, O_RDONLY);
-	if (fd == -1)
+	fd = open(filename, O_RDONLY); /* open the file, store return file descriptor value in fd*/
+	if (fd == -1) /* Check if fail */
 		return (0);
 	str = malloc(letters);
 	if (!str)
 	{
-		close(fd);
+		close(fd); /* Close opened file when malloc fail */
 		return (0);
 	}
-	 r = read(fd, str, letters);
-	if (r == -1)
+	 r = read(fd, str, letters); /* Read content of opened file up to a certain bytes (letters), store it in str, store return bytes count in r */
+	if (r == -1) /* Check if fail */
 	{
 		close(fd);
 		free(str);
 		return (0);
 	}
-	w = write(STDOUT_FILENO, str, r);
-	if (w != r)
+	w = write(STDOUT_FILENO, str, r); /* write up to r bytes of str to std out put (1 - terminal), return bytes count */
+	if (w != r) /* Check if bytes written == bytes read, if not equal also mean fail so no need to check for fail */
 	{
 		close(fd);
 		free(str);
