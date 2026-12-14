@@ -81,7 +81,7 @@ int main(int ac, char **av)
 		if (r == 0)
 		{
 			break;
-		}	
+		}
 		if (r == -1)
 			error_98(av[1]);
 		w = write(fd_t, str, r);
